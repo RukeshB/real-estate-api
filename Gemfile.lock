@@ -79,9 +79,7 @@ GEM
       uri (>= 0.13.1)
     addressable (2.8.9)
       public_suffix (>= 2.0.2, < 8.0)
-    annotate (2.6.5)
-      activerecord (>= 2.3.0)
-      rake (>= 0.8.7)
+    annotaterb (4.14.0)
     ast (2.4.3)
     base64 (0.3.0)
     bcrypt_pbkdf (1.1.2)
@@ -387,7 +385,7 @@ PLATFORMS
 
 DEPENDENCIES
   active_model_serializers
-  annotate
+  annotaterb
   bootsnap
   brakeman
   debug
