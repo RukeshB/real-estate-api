@@ -10,8 +10,40 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 0) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_21_180734) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "agents", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "phone"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_agents_on_email", unique: true
+  end
+
+  create_table "properties", force: :cascade do |t|
+    t.string "title", null: false
+    t.text "description"
+    t.decimal "price", precision: 12, scale: 2, null: false
+    t.integer "beds", default: 0, null: false
+    t.integer "baths", default: 0, null: false
+    t.string "location", null: false
+    t.string "property_type", null: false
+    t.string "status", default: "active", null: false
+    t.text "internal_notes"
+    t.bigint "agent_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["agent_id"], name: "index_properties_on_agent_id"
+    t.index ["baths"], name: "index_properties_on_baths"
+    t.index ["beds"], name: "index_properties_on_beds"
+    t.index ["location"], name: "index_properties_on_location"
+    t.index ["price"], name: "index_properties_on_price"
+    t.index ["property_type"], name: "index_properties_on_property_type"
+    t.index ["status"], name: "index_properties_on_status"
+  end
+
+  add_foreign_key "properties", "agents"
 end
