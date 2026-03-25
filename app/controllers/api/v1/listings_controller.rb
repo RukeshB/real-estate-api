@@ -38,6 +38,41 @@ class Api::V1::ListingsController < ApplicationController
     }, status: :ok
   end
 
+  # GET /api/v1/listings/:id
+  #
+  # Returns a single property by id.
+  #
+  # @param id [Integer] The property id (required).
+  # @return [Hash] Serialized property object if found.
+  # @return [JSON] error message if not found.
+  # @example Request
+  #   GET /api/v1/listings/1
+  # @example Success Response
+  #   HTTP 200 OK
+  #   {
+  #     "id": 1,
+  #     "title": "Spacious House in Thamel",
+  #     "price": "15000000.0",
+  #     "beds": 4,
+  #     "baths": 3,
+  #     "location": "Thamel",
+  #     "property_type": "house",
+  #     "agent": { ... }
+  #   }
+  # @example Error Response
+  #   HTTP 404 Not Found
+  #   {
+  #     "error": "Property not found"
+  #   }
+  def show
+    property = Property.includes(:agent).find(params[:id])
+
+    render json: PropertySerializer.new(property).as_json, status: :ok
+
+  rescue ActiveRecord::RecordNotFound
+    render json: { error: "Property not found" }, status: :not_found
+  end
+
   private
 
   def pagination_meta(listings)

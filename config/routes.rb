@@ -5,6 +5,7 @@ Rails.application.routes.draw do
       post "auth/login",  to: "auth#login"
 
       get "listings",     to: "listings#index"
+      get "listings/:id", to: "listings#show"
     end
   end
 end
