@@ -16,8 +16,8 @@
 
 FactoryBot.define do
   factory :agent do
-    name { "MyString" }
-    email { "MyString" }
-    phone { "MyString" }
+    name { Faker::Name.name }
+    email { Faker::Internet.unique.email }
+    phone { Faker::PhoneNumber.cell_phone_in_e164 }
   end
 end

@@ -33,15 +33,15 @@
 
 FactoryBot.define do
   factory :property do
-    title { "MyString" }
-    description { "MyText" }
-    price { "9.99" }
-    beds { 1 }
-    baths { 1 }
-    suburb { "MyString" }
-    property_type { "MyString" }
-    status { "MyString" }
-    internal_notes { "MyText" }
-    agent { nil }
+    title { Faker::Address.community }
+    description { Faker::Lorem.paragraph }
+    price { Faker::Number.decimal(l_digits: 7, r_digits: 2) }
+    beds { rand(1..5) }
+    baths { rand(1..4) }
+    location { Faker::Address.city }
+    property_type { %w[house apartment townhouse].sample }
+    status { %w[active sold off_market].sample }
+    internal_notes { Faker::Lorem.sentence }
+    association :agent
   end
 end
