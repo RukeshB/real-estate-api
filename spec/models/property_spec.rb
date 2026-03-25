@@ -34,5 +34,28 @@
 require 'rails_helper'
 
 RSpec.describe Property, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it "is invalid without a title" do
+    property = build(:property, title: nil)
+    expect(property).not_to be_valid
+  end
+
+  it "is invalid without a price" do
+    property = build(:property, price: nil)
+    expect(property).not_to be_valid
+  end
+
+  it "is invalid with a negative price" do
+    property = build(:property, price: -100)
+    expect(property).not_to be_valid
+  end
+
+  it "is invalid without a location" do
+    property = build(:property, location: nil)
+    expect(property).not_to be_valid
+  end
+
+  it "is invalid with an invalid property_type" do
+    property = build(:property, property_type: "castle")
+    expect(property).not_to be_valid
+  end
 end

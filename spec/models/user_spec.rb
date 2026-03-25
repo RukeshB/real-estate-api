@@ -17,5 +17,24 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it "is invalid without a name" do
+    user = build(:user, name: nil)
+    expect(user).not_to be_valid
+  end
+
+  it "is invalid without an email" do
+    user = build(:user, email: nil)
+    expect(user).not_to be_valid
+  end
+
+  it "is invalid with a duplicate email" do
+    create(:user, email: "test@example.com")
+    user = build(:user, email: "test@example.com")
+    expect(user).not_to be_valid
+  end
+
+  it "returns true for admin? if is_admin is true" do
+    user = build(:user, is_admin: true)
+    expect(user.admin?).to be true
+  end
 end
