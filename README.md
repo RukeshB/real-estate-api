@@ -1,24 +1,46 @@
-# README
+# Real Estate API
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails API for managing real estate listings, agents, and authentication.
 
-Things you may want to cover:
+## API Documentation
 
-* Ruby version
+Postman documentation:
+https://documenter.getpostman.com/view/9878875/2sBXiknB5J
 
-* System dependencies
+## Getting Started
 
-* Configuration
+Install dependencies:
 
-* Database creation
+```bash
+bundle install
+```
 
-* Database initialization
+Set up environment variables:
 
-* How to run the test suite
+```bash
+cp .env.example .env
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Set up the database:
 
-* Deployment instructions
+```bash
+bin/rails db:create db:migrate
+```
 
-* ...
+Seed data:
+
+```bash
+rails db:seed
+```
+
+Start the server:
+
+```bash
+bin/rails server
+```
+
+## Running Tests
+
+```bash
+bundle exec rspec
+```
