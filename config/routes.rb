@@ -3,6 +3,8 @@ Rails.application.routes.draw do
     namespace :v1 do
       post "auth/signup", to: "auth#signup"
       post "auth/login",  to: "auth#login"
+
+      get "listings",     to: "listings#index"
     end
   end
 end
