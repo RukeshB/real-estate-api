@@ -37,7 +37,7 @@ class Api::V1::AuthController < ApplicationController
     user = User.new(user_params)
 
     if user.save
-      token = JsonWebToken.encode({ user_id: user.id, email: user.email, is_admin: user.is_admin })
+      token = JsonWebToken.encode(user_id: user.id)
       render json: { user: UserSerializer.new(user, token: token).as_json }, status: :created
     else
       render json: { errors: user.errors.full_messages }, status: :unprocessable_entity
@@ -78,7 +78,7 @@ class Api::V1::AuthController < ApplicationController
     user = User.find_by(email: auth_params[:email])
 
     if user&.authenticate(auth_params[:password])
-      token = JsonWebToken.encode({ user_id: user.id, email: user.email, is_admin: user.is_admin })
+      token = JsonWebToken.encode(user_id: user.id)
       render json: { user: UserSerializer.new(user, token: token).as_json }, status: :ok
     else
       render json: { errors: ["Invalid email or password"] }, status: :unauthorized

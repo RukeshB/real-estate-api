@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::API
   before_action :authenticate_request
+  around_action :set_current_user
 
   attr_reader :current_user
 
@@ -17,6 +18,7 @@ class ApplicationController < ActionController::API
 
     if payload && payload[:user_id]
       @current_user = User.find_by(id: payload[:user_id])
+      Current.user = @current_user
     end
 
     render_unauthorized unless @current_user
@@ -46,5 +48,26 @@ class ApplicationController < ActionController::API
   # @return [void]
   def render_json_api(data, status = :ok)
     render json: { data: data }, status: status
+  end
+
+  # Determine whether the current request is being made by an admin user.
+  #
+  # @return [Boolean] true when the authenticated user has admin privileges
+  def admin_request?
+    current_user&.is_admin == true
+  end
+
+  # Sets the request-scoped current user for the duration of the controller action.
+  #
+  # Ensures `Current` attributes are cleared after the action finishes, even when
+  # an exception is raised.
+  #
+  # @yield Executes the wrapped controller action with `Current.user` assigned
+  # @return [void]
+  def set_current_user
+    Current.user = current_user
+    yield
+  ensure
+    Current.reset
   end
 end
